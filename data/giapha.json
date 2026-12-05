@@ -1,7 +1,7 @@
 {
  "app": "gia-pha",
  "version": 1,
- "updated": "2026-12-05T11:40:56.517Z",
+ "updated": "2026-12-05T11:41:28.571Z",
  "settings": {
   "title": "Gia phả bốn họ",
   "meId": "p-hoang",
@@ -967,6 +967,29 @@
    "photos": [],
    "created": 1796470855814,
    "updated": 1796470855814
+  },
+  {
+   "id": "pmxacdsjgfin9",
+   "name": "Tiến Anh",
+   "nick": "Tiến",
+   "call": "Anh",
+   "gender": "",
+   "branch": "ngc",
+   "birth": "",
+   "order": 1,
+   "dead": false,
+   "deathDate": "",
+   "gio": "",
+   "place": "",
+   "phone": "",
+   "job": "",
+   "note": "",
+   "father": "pmxac8tkwn5gi",
+   "mother": "pmxacd3t2inv4",
+   "spouses": [],
+   "photos": [],
+   "created": 1796470887868,
+   "updated": 1796470887868
   }
  ]
 }
