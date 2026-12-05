@@ -1,7 +1,7 @@
 {
  "app": "gia-pha",
  "version": 1,
- "updated": "2026-12-05T11:20:55.867Z",
+ "updated": "2026-12-05T11:21:13.650Z",
  "settings": {
   "title": "Gia phả bốn họ",
   "meId": "p-hoang",
@@ -706,6 +706,29 @@
    "photos": [],
    "created": 1796469655166,
    "updated": 1796469655166
+  },
+  {
+   "id": "pmxabnr3ovf1l",
+   "name": "Hà",
+   "nick": "",
+   "call": "Em",
+   "gender": "f",
+   "branch": "nc",
+   "birth": "",
+   "order": 1,
+   "dead": false,
+   "deathDate": "",
+   "gio": "",
+   "place": "",
+   "phone": "",
+   "job": "",
+   "note": "",
+   "father": "pmxabnddpgmry",
+   "mother": "p-tron",
+   "spouses": [],
+   "photos": [],
+   "created": 1796469672948,
+   "updated": 1796469672948
   }
  ]
 }
