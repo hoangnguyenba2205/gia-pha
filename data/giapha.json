@@ -1,7 +1,7 @@
 {
  "app": "gia-pha",
  "version": 1,
- "updated": "2026-12-05T11:35:53.580Z",
+ "updated": "2026-12-05T11:36:35.478Z",
  "settings": {
   "title": "Gia phả bốn họ",
   "meId": "p-hoang",
@@ -801,7 +801,7 @@
   },
   {
    "id": "pmxac5pj9cum1",
-   "name": "Ông ngoại",
+   "name": "Ông Nhàn",
    "nick": "",
    "call": "Ông ngoại",
    "gender": "m",
@@ -822,7 +822,7 @@
    ],
    "photos": [],
    "created": 1796470510725,
-   "updated": 1796470552879
+   "updated": 1796470594776
   },
   {
    "id": "pmxac5zihiyj2",
