@@ -1,7 +1,7 @@
 {
  "app": "gia-pha",
  "version": 1,
- "updated": "2026-12-05T11:44:59.521Z",
+ "updated": "2026-12-05T11:45:07.011Z",
  "settings": {
   "title": "Gia phả bốn họ",
   "meId": "p-hoang",
@@ -1278,6 +1278,29 @@
    "photos": [],
    "created": 1796471098818,
    "updated": 1796471098818
+  },
+  {
+   "id": "pmxacih36lyer",
+   "name": "Duy",
+   "nick": "",
+   "call": "Em",
+   "gender": "m",
+   "branch": "ngc",
+   "birth": "",
+   "order": 2,
+   "dead": false,
+   "deathDate": "",
+   "gio": "",
+   "place": "",
+   "phone": "",
+   "job": "",
+   "note": "",
+   "father": "pmxacchvm0ulb",
+   "mother": "pmxaci2g6e6o8",
+   "spouses": [],
+   "photos": [],
+   "created": 1796471106306,
+   "updated": 1796471106306
   }
  ]
 }
