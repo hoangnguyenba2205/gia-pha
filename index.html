@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gia phả bốn họ</title>
+<meta name="theme-color" content="#951b1b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gia phả">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <h1><span id="ttlT">Gia phả bốn họ</span><small id="sub">Đang tải…</small></h1>
+  <button class="pill" id="editBtn" hidden>Sửa</button>
+  <button class="ib" id="setBtn" aria-label="Cài đặt"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+</div></header>
+
+<main class="view" id="v-cay"><div class="wrap">
+  <div class="chips" id="brChips"></div>
+  <div class="tbar"><span id="treeInfo"></span><button class="lnk" id="expAll">Mở hết</button><button class="lnk" id="colAll">Thu gọn</button></div>
+  <div id="tree"><div class="empty"><b>Đang tải gia phả…</b></div></div>
+</div></main>
+
+<main class="view" id="v-danh-sach" hidden><div class="wrap">
+  <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Tìm tên, cách gọi, quê, ghi chú…" autocomplete="off" aria-label="Tìm người"></label>
+  <div class="chips" id="lsChips"></div>
+  <div class="cntl" id="lsInfo"></div>
+  <div id="list" class="plist"></div>
+</div></main>
+
+<main class="view" id="v-ngay-gio" hidden><div class="wrap">
+  <div class="today" id="today"></div>
+  <div id="evs"></div>
+</div></main>
+
+<nav class="tabs">
+  <button data-tab="cay" class="on"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1.5"/><rect x="3" y="16" width="6" height="5" rx="1.5"/><rect x="15" y="16" width="6" height="5" rx="1.5"/><path d="M12 8v4M6 16v-4h12v4"/></svg><span>Cây gia phả</span></button>
+  <button data-tab="danh-sach"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span>Tìm người</span></button>
+  <button data-tab="ngay-gio"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Ngày giỗ</span></button>
+</nav>
+<button class="fab" id="fab" aria-label="Thêm người" hidden><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+
+<div class="sheet" id="dt" style="z-index:30" role="dialog" aria-label="Hồ sơ">
+  <div class="shead"><button class="ib" id="dtBack" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><span class="st" id="dtT"></span><button class="ib" data-close="dt" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="wrap pd" id="dtB"></div>
+</div>
+
+<div class="sheet" id="fm" style="z-index:40" role="dialog" aria-label="Thông tin người">
+  <div class="shead"><button class="ib" data-close="fm" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="st" id="fmT">Thêm người</span><span class="w44"></span></div>
+  <form id="pf" class="frm" autocomplete="off" novalidate>
+    <div class="fl">Ảnh<div class="phs" id="fPh"></div></div>
+    <label>Họ và tên *<input id="fName" placeholder="VD: Nguyễn Văn An"></label>
+    <div class="g2"><label>Tên thường gọi<input id="fNick" placeholder="VD: An, Út"></label><label>Mình gọi là<input id="fCall" list="callList" placeholder="VD: Chú"></label></div>
+    <datalist id="callList"><option value="Ông nội"><option value="Bà nội"><option value="Ông ngoại"><option value="Bà ngoại"><option value="Bác"><option value="Chú"><option value="Thím"><option value="Cô"><option value="O"><option value="Dượng"><option value="Cậu"><option value="Mợ"><option value="Dì"><option value="Anh"><option value="Chị"><option value="Em"><option value="Cháu"></datalist>
+    <div class="fl">Giới tính<div class="seg"><label><input type="radio" name="fg" value="m"><span>Nam</span></label><label><input type="radio" name="fg" value="f"><span>Nữ</span></label></div></div>
+    <label>Thuộc họ<select id="fBr"></select></label>
+    <div class="g2"><label>Ngày hoặc năm sinh<input id="fBirth" placeholder="12/03/1965"></label><label>Con thứ mấy<input id="fOrder" type="number" min="1" max="30" inputmode="numeric" placeholder="1, 2…"></label></div>
+    <label class="chk"><input type="checkbox" id="fDead"> Đã mất</label>
+    <div id="deadBox" class="g2"><label>Ngày hoặc năm mất<input id="fDeath" placeholder="20/08/2005"></label><label>Ngày giỗ (âm lịch)<input id="fGio" placeholder="15/7"></label></div>
+    <p class="hint" id="gioHint">Để trống ngày giỗ thì app tự tính từ ngày mất dương lịch (nếu có đủ ngày/tháng/năm).</p>
+    <h4>Quan hệ</h4>
+    <div class="rf"><span>Bố</span><button type="button" class="pickb" id="fFa"></button></div>
+    <div class="rf"><span>Mẹ</span><button type="button" class="pickb" id="fMo"></button></div>
+    <div class="rf"><span>Vợ/chồng</span><div class="spl" id="fSp"></div></div>
+    <h4>Thông tin thêm</h4>
+    <label>Quê quán, nơi ở<input id="fPlace" placeholder="VD: Đô Lương, Nghệ An"></label>
+    <div class="g2"><label>Điện thoại<input id="fPhone" type="tel" placeholder="09…"></label><label>Nghề nghiệp<input id="fJob"></label></div>
+    <label>Ghi chú<textarea id="fNote" rows="3" placeholder="Điều giúp mình nhớ: nhà ở đâu, hay gặp dịp nào, con cái học gì…"></textarea></label>
+    <div class="fbar"><button type="button" class="btn" id="fCancel">Hủy</button><button type="button" class="btn pri" id="fSave">Lưu</button></div>
+  </form>
+</div>
+
+<div class="sheet" id="pk" style="z-index:50" role="dialog" aria-label="Chọn người">
+  <div class="shead"><button class="ib" data-close="pk" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="st" id="pkT">Chọn người</span><button class="lnk" id="pkNone">Bỏ chọn</button></div>
+  <div class="wrap"><label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pkQ" type="search" placeholder="Gõ tên để tìm, không cần dấu" autocomplete="off" aria-label="Tìm"></label><div id="pkL" class="plist"></div></div>
+</div>
+
+<div class="sheet" id="st" style="z-index:40" role="dialog" aria-label="Cài đặt">
+  <div class="shead"><button class="ib" data-close="st" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><span class="st">Cài đặt</span><span class="w44"></span></div>
+  <div class="frm" style="padding-bottom:40px">
+    <div class="fl">Tính quan hệ theo góc nhìn của<button type="button" class="pickb" id="sRoot"></button></div>
+    <p class="hint">Chọn chính bạn để mỗi hồ sơ hiện dòng “Với bạn: em gái của mẹ…”. Lựa chọn này chỉ lưu trên máy đang dùng.</p>
+    <div id="sLogin" class="frm" style="padding:0">
+      <h4>Chỉnh sửa (chỉ chủ gia phả)</h4>
+      <p class="hint" style="margin:0">Dán GitHub token có quyền ghi vào kho gia phả. Token chỉ lưu trên máy đang dùng, không gửi đi đâu ngoài GitHub.</p>
+      <label>GitHub token<input id="sTok" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+      <button type="button" class="btn pri" id="sLoginBtn">Đăng nhập để sửa</button>
+    </div>
+    <div id="sOwn" class="frm" style="padding:0" hidden>
+      <h4>Dành cho chủ gia phả</h4>
+      <p class="hint" style="margin:0" id="sWho"></p>
+      <label>Tên gia phả<input id="sTitle" placeholder="Gia phả bốn họ"></label>
+      <div class="fl">Tôi là<button type="button" class="pickb" id="sMe"></button></div>
+      <div class="g2"><label>Tên nhánh nội chồng<input id="sB_nc" placeholder="Nội chồng"></label><label>Tên nhánh ngoại chồng<input id="sB_ngc" placeholder="Ngoại chồng"></label></div>
+      <div class="g2"><label>Tên nhánh nội vợ<input id="sB_nv" placeholder="Nội vợ"></label><label>Tên nhánh ngoại vợ<input id="sB_ngv" placeholder="Ngoại vợ"></label></div>
+      <button type="button" class="btn pri" id="sSave">Lưu cài đặt</button>
+      <h4>Chia sẻ</h4>
+      <p class="hint" style="margin:0">Gửi đường link trang này. Ai có link đều xem được, không cần đăng nhập, nhưng không sửa được.</p>
+      <h4>Sao lưu</h4>
+      <p class="hint" style="margin:0">Dữ liệu nằm trong kho GitHub (data/giapha.json). Mỗi lần lưu là một commit, xem lại được lịch sử.</p>
+      <button type="button" class="btn" id="sCopy">Sao chép toàn bộ dữ liệu (JSON)</button>
+      <textarea id="sJson" rows="5" readonly hidden aria-label="Dữ liệu sao lưu"></textarea>
+      <label>Khôi phục từ bản sao lưu<textarea id="sImp" rows="3" placeholder="Dán dữ liệu JSON vào đây"></textarea></label>
+      <button type="button" class="btn" id="sImpBtn">Nhập dữ liệu</button>
+      <button type="button" class="btn dng" id="sLogout">Đăng xuất trên máy này</button>
+    </div>
+  </div>
+</div>
+
+<div class="dlg" id="dlg" role="alertdialog"><div><p id="dlgM"></p><div class="acts"><button class="btn" id="dlgNo">Thôi</button><button class="btn pri" id="dlgOk">Đồng ý</button></div></div></div>
+<div class="lb" id="lb" role="dialog" aria-label="Xem ảnh"><div class="lbs" id="lbs"></div><button class="ib" id="lbX" aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="ib" id="lbP" aria-label="Ảnh trước"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button class="ib" id="lbN" aria-label="Ảnh sau"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/config.js"></script>
+<script src="js/lunar.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
