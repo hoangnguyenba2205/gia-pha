@@ -1,7 +1,7 @@
 {
  "app": "gia-pha",
  "version": 1,
- "updated": "2026-12-05T11:35:27.813Z",
+ "updated": "2026-12-05T11:35:53.580Z",
  "settings": {
   "title": "Gia phả bốn họ",
   "meId": "p-hoang",
@@ -817,10 +817,12 @@
    "note": "",
    "father": "",
    "mother": "",
-   "spouses": [],
+   "spouses": [
+    "pmxac5zihiyj2"
+   ],
    "photos": [],
    "created": 1796470510725,
-   "updated": 1796470527108
+   "updated": 1796470552879
   },
   {
    "id": "pmxac5zihiyj2",
@@ -840,7 +842,9 @@
    "note": "",
    "father": "",
    "mother": "",
-   "spouses": [],
+   "spouses": [
+    "pmxac5pj9cum1"
+   ],
    "photos": [],
    "created": 1796470523657,
    "updated": 1796470523657
