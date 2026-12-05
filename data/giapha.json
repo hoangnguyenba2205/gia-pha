@@ -1,7 +1,7 @@
 {
  "app": "gia-pha",
  "version": 1,
- "updated": "2026-12-05T11:36:35.478Z",
+ "updated": "2026-12-05T11:36:44.120Z",
  "settings": {
   "title": "Gia phả bốn họ",
   "meId": "p-hoang",
@@ -826,7 +826,7 @@
   },
   {
    "id": "pmxac5zihiyj2",
-   "name": "Bà ngoại",
+   "name": "Bà Lan",
    "nick": "",
    "call": "Bà ngoại",
    "gender": "f",
@@ -847,7 +847,7 @@
    ],
    "photos": [],
    "created": 1796470523657,
-   "updated": 1796470523657
+   "updated": 1796470603418
   }
  ]
 }
