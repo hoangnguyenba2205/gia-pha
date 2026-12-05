@@ -1,7 +1,7 @@
 {
  "app": "gia-pha",
  "version": 1,
- "updated": "2026-12-05T11:17:15.530Z",
+ "updated": "2026-12-05T11:17:32.840Z",
  "settings": {
   "title": "Gia phả bốn họ",
   "meId": "p-hoang",
@@ -560,6 +560,29 @@
    "photos": [],
    "created": 1796469434827,
    "updated": 1796469434827
+  },
+  {
+   "id": "pmxabj0q2hbtp",
+   "name": "Nguyễn Viết Nam",
+   "nick": "",
+   "call": "",
+   "gender": "m",
+   "branch": "nc",
+   "birth": "",
+   "order": 0,
+   "dead": false,
+   "deathDate": "",
+   "gio": "",
+   "place": "",
+   "phone": "",
+   "job": "",
+   "note": "",
+   "father": "pmxabind7091m",
+   "mother": "p-tinh",
+   "spouses": [],
+   "photos": [],
+   "created": 1796469452138,
+   "updated": 1796469452138
   }
  ]
 }
