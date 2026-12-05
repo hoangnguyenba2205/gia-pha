@@ -25,7 +25,7 @@ Cột "Nguồn": KH = khách yêu cầu trực tiếp; ĐX = AI đề xuất, kh
 | F03 | Chèn ảnh cho từng người; nhiều ảnh, chọn một ảnh chính làm đại diện, xem ảnh phóng to | KH |
 | F04 | Trình bày gọn: cây thụt lề theo đời, gập/mở từng nhà, nút Mở hết / Thu gọn; mặc định mở 3 đời đầu và đường đi tới "tôi" | KH |
 | F05 | Tìm người theo tên, tên thường gọi, cách xưng hô, quê, nghề, ghi chú; gõ không dấu vẫn ra | ĐX |
-| F06 | Ô "Mình gọi là" (Bác, Chú, Cô, O, Dì, Cậu, Mợ…) hiển thị nổi bật | ĐX |
+| F06 | Tên hiển thị khắp app (cây, danh sách, hồ sơ, ngày giỗ) là cách gọi + tên, ví dụ "O Lý", "Bác Quyền", "Chị Thuỷ"; họ tên đầy đủ ở dòng nhỏ bên dưới. Cách gọi đứng một mình (Bố, Mẹ, Ông nội, Bà nội…) thì không ghép tên. Chưa có cách gọi thì hiện tên thường gọi, không có thì họ tên đầy đủ. Bố mẹ của người làm góc nhìn tự hiện "Bố", "Mẹ" | KH |
 | F07 | Tự tính quan hệ với người làm góc nhìn, ví dụ "Với Hoàng: em trai của bố"; tự gọi tên các quan hệ chuẩn toàn quốc (ông nội, bà ngoại, bố vợ, con dâu, cháu nội…) | ĐX |
 | F08 | Người xem chọn được góc nhìn của chính mình (lưu trên máy họ) | ĐX |
 | F09 | Tab Ngày giỗ: sinh nhật (dương lịch) và ngày giỗ (âm lịch) sắp tới, đếm ngược số ngày; hiện ngày âm hôm nay và năm can chi | ĐX |
@@ -131,6 +131,8 @@ Mỗi yêu cầu mới của khách thêm một dòng lên đầu bảng, đồn
 
 | Ngày | Yêu cầu của khách | Xử lý |
 | --- | --- | --- |
+| 05/12/2026 | Không hiện họ tên đầy đủ trên cây; hiện theo cách gọi, ví dụ Nguyễn Thị Lý hiện là "O Lý" | Sửa F06: tên hiển thị = cách gọi + tên, họ tên đầy đủ ở dòng phụ |
+| 05/12/2026 | Đưa app lên web | Bật GitHub Pages: https://hoangnguyenba2205.github.io/gia-pha/ |
 | 05/12/2026 | Nhập dữ liệu bên nội: bố mẹ, 7 anh chị em của bố, gia đình bác Quyền, o Lý, em gái Mai; vợ tên đầy đủ Nguyễn Châu Anh | Nhập 22 người vào data/giapha.json; thêm Ông nội, Bà nội chờ bổ sung tên |
 | 05/12/2026 | Tự xem xét và làm app tốt lên | Thêm F17 xem khi mất mạng, F18 cài ra màn hình chính, F19 chép link hồ sơ |
 | 05/12/2026 | Lưu trên GitHub của khách; mỗi lần sửa app thì commit và push lên GitHub luôn | Viết lại app dùng GitHub làm nơi lưu (mục 4) |

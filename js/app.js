@@ -65,9 +65,14 @@ function derive(){
 
 /* ---------- Hiển thị chung ---------- */
 function av(p,c=''){const ph=(Array.isArray(p.photos)?p.photos:[])[0];return`<span class="av ${c}${p.dead?' dead':''}" style="--c:var(--${bk(p.branch)})">${E(initial(p))}${ph?`<img src="${E(phSrc(ph))}" alt="" loading="lazy">`:''}</span>`}
-function l2(p){const a=[];if(p.call)a.push('Gọi là '+p.call);else{const r=relShort(p.id);if(r)a.push(r)}const y=years(p);if(y)a.push(y);return a.join(' · ')}
+const SOLO=new Set(['bố','mẹ','mệ','ba','má','u','bầm','ông nội','bà nội','ông ngoại','bà ngoại','cụ','vợ','chồng']);
+function dn(p){if(!p)return'';const c=String(p.call||'').trim(),t=String(p.nick||tenOf(p.name)).trim();
+  if(c){if(SOLO.has(c.toLowerCase())||norm(c)===norm(p.name)||norm(c).endsWith(norm(t)))return c;return c+' '+t}
+  const r=REL[p.id];if(r&&r.length===1&&(r[0]==='bố'||r[0]==='mẹ'))return cap(r[0]);
+  return String(p.nick||p.name||'(chưa có tên)')}
+function l2(p){const a=[];const d=dn(p);if(p.name&&norm(d)!==norm(p.name))a.push(p.name);else{const r=relShort(p.id);if(r)a.push(r)}const y=years(p);if(y)a.push(y);return a.join(' · ')}
 const meTag=p=>p.id===ROOT?` <i class="me">${isOwner&&ROOT===S.meId?'Tôi':'Góc nhìn'}</i>`:'';
-function who(p,cls=''){return`<button class="who ${cls}" data-open="${E(p.id)}">${av(p)}<span class="tx"><b>${E(p.name||'(chưa có tên)')}${meTag(p)}</b><small>${E(l2(p))}</small></span></button>`}
+function who(p,cls=''){return`<button class="who ${cls}" data-open="${E(p.id)}">${av(p)}<span class="tx"><b>${E(dn(p))}${meTag(p)}</b><small>${E(l2(p))}</small></span></button>`}
 function chips(sel,keys,attr){return keys.map(k=>`<button class="chip${sel===k?' on':''}" data-${attr}="${k}" style="--c:var(--${k==='all'?'ink':k})">${k==='all'?'':'<i></i>'}${E(k==='all'?'Tất cả':brL(k))}</button>`).join('')}
 function emptyMsg(){
   if(note==='err')return`<div class="empty"><b>Không tải được dữ liệu</b>Kiểm tra mạng rồi mở lại trang.</div>`;
@@ -88,7 +93,7 @@ function node(id,d){
   const p=P[id];if(!p)return'';
   if(VIS.has(id))return`<div class="node"><div class="row"><span class="tog"></span><div class="rc">${who(p,'ref')}<span class="cnt">Đã hiện ở phía trên</span></div></div></div>`;
   VIS.add(id);const ks=kidsOf(id),op=isOpen(id,d),sp=spOf(p);
-  return`<div class="node${id===ROOT?' isme':''}"><div class="row">${ks.length?`<button class="tog" data-tog="${E(id)}" aria-expanded="${op}" aria-label="${op?'Thu gọn':'Mở'} các con">${IC.chev}</button>`:'<span class="tog"></span>'}<div class="rc">${who(p)}${sp.length?`<div class="sps">${sp.map(s=>`<button class="sp" data-open="${E(s)}">${cap(spLab(s))}: <u>${E(P[s].name)}</u></button>`).join('')}</div>`:''}${ks.length&&!op?`<span class="cnt">${ks.length} con</span>`:''}</div></div>${ks.length&&op?`<div class="kids">${ks.map(k=>node(k,d+1)).join('')}</div>`:''}</div>`}
+  return`<div class="node${id===ROOT?' isme':''}"><div class="row">${ks.length?`<button class="tog" data-tog="${E(id)}" aria-expanded="${op}" aria-label="${op?'Thu gọn':'Mở'} các con">${IC.chev}</button>`:'<span class="tog"></span>'}<div class="rc">${who(p)}${sp.length?`<div class="sps">${sp.map(s=>`<button class="sp" data-open="${E(s)}">${cap(spLab(s))}: <u>${E(dn(P[s]))}</u></button>`).join('')}</div>`:''}${ks.length&&!op?`<span class="cnt">${ks.length} con</span>`:''}</div></div>${ks.length&&op?`<div class="kids">${ks.map(k=>node(k,d+1)).join('')}</div>`:''}</div>`}
 function renderTree(){
   $('#brChips').innerHTML=chips(treeBr,[...BK,'all'],'br');
   const box=$('#tree'),info=$('#treeInfo');
@@ -105,7 +110,7 @@ function renderList(){
   if(!got||!all().length){info.textContent='';box.innerHTML=emptyMsg();return}
   const nq=norm(q.trim());
   let ps=all().filter(p=>lsBr==='all'||bk(p.branch)===lsBr);
-  if(nq)ps=ps.filter(p=>norm([p.name,p.nick,p.call,p.place,p.job,p.note,relShort(p.id)].join(' ')).includes(nq));
+  if(nq)ps=ps.filter(p=>norm([p.name,p.nick,p.call,dn(p),p.place,p.job,p.note,relShort(p.id)].join(' ')).includes(nq));
   ps.sort((a,b)=>tenOf(a.name).localeCompare(tenOf(b.name),'vi')||String(a.name).localeCompare(String(b.name),'vi'));
   info.textContent=nq?ps.length+' kết quả':ps.length+' người, xếp theo tên';
   if(!ps.length){box.innerHTML='<div class="empty"><b>Không tìm thấy</b>Thử gõ không dấu, chỉ tên, ví dụ “hoang”.</div>';return}
@@ -119,7 +124,7 @@ function nextSolar(d,m){for(const y of[TD.y,TD.y+1]){const lp=y%4===0&&(y%100!==
 function events(){const out=[];for(const p of all()){if(p.dead){const g=gioOf(p);if(g){const n=nextLunar(g.d,g.m);if(n)out.push({p,k:'gio',n,g})}}else{const b=parseD(p.birth);if(b&&b.m&&b.d){const n=nextSolar(b.d,b.m);if(n)out.push({p,k:'sn',n,age:b.y?n.s[2]-b.y:0})}}}return out.sort((a,b)=>a.n.days-b.n.days)}
 const left=n=>n===0?'Hôm nay':n===1?'Ngày mai':'Còn '+n+' ngày';
 function evRow(e){const p=e.p,[d,m,y]=e.n.s,wd=WD[new Date(y,m-1,d).getDay()];
-  const t=(e.k==='gio'?'Giỗ ':'Sinh nhật ')+(p.name||'')+(p.call?' ('+p.call+')':'');
+  const t=(e.k==='gio'?'Giỗ ':'Sinh nhật ')+dn(p)+(norm(dn(p))!==norm(p.name)?' ('+p.name+')':'');
   const s=e.k==='gio'?`${e.g.d}/${e.g.m} âm lịch${e.g.auto?', tính từ ngày mất':''} · ${wd} ${d}/${m}/${y}`:`${e.age?'Tròn '+e.age+' tuổi · ':''}${wd} ${d}/${m}/${y}`;
   return`<button class="ev ${e.k}" data-open="${E(p.id)}"><span class="dt"><b>${d}</b><small>Th ${m}</small></span><span class="tx"><b>${E(t)}</b><small>${E(s)}</small></span><span class="left">${left(e.n.days)}</span></button>`}
 function renderEv(){
@@ -134,12 +139,12 @@ function renderEv(){
 /* ---------- Hồ sơ ---------- */
 const cur=()=>stack[stack.length-1];
 function openP(id){if(!P[id])return;const dt=$('#dt');if(dt.classList.contains('open')){if(cur()!==id)stack.push(id)}else stack=[id];renderDetail();openS('dt');dt.scrollTop=0}
-function mc(p,role,cls=''){const tag=cls==='cur'?'div':'button';const sub=[role,p.call?'gọi '+p.call:'',years(p)].filter(Boolean).join(' · ');return`<${tag} class="mc ${cls}"${tag==='button'?` data-open="${E(p.id)}"`:''} style="--c:var(--${bk(p.branch)})">${av(p)}<span><b>${E(p.name)}</b><small>${E(sub)}</small></span></${tag}>`}
+function mc(p,role,cls=''){const tag=cls==='cur'?'div':'button';const sub=[role,norm(dn(p))!==norm(p.name)?p.name:'',years(p)].filter(Boolean).join(' · ');return`<${tag} class="mc ${cls}"${tag==='button'?` data-open="${E(p.id)}"`:''} style="--c:var(--${bk(p.branch)})">${av(p)}<span><b>${E(dn(p))}</b><small>${E(sub)}</small></span></${tag}>`}
 function renderDetail(){
   const id=cur(),p=P[id],box=$('#dtB');
   $('#dtBack').style.visibility=stack.length>1?'visible':'hidden';
   if(!p){$('#dtT').textContent='';box.innerHTML='<div class="empty"><b>Hồ sơ này không còn</b></div>';return}
-  $('#dtT').textContent=p.name||'';
+  $('#dtT').textContent=dn(p);
   const e=ed(),ph=Array.isArray(p.photos)?p.photos:[],r=relTxt(id),rn=shortName(P[ROOT]);
   const relH=id===ROOT?'<p class="relx">Đây là người làm góc nhìn để tính quan hệ.</p>':r?`<p class="relx">Với <b>${E(rn)}</b>: ${E(cap(r.t))}${r.term?` · <b>${E(r.term)}</b>`:''}</p>`:ROOT?`<p class="relx">Chưa nối được với ${E(rn)} trong cây.</p>`:'';
   const fx=[],add=(k,v)=>{if(v)fx.push(`<div><dt>${k}</dt><dd>${v}</dd></div>`)};
@@ -161,7 +166,7 @@ function renderDetail(){
   fam+=`<div class="flab">${sps.length?'Vợ chồng':'Bản thân'}</div><div class="mcs">${mc(p,'Đang xem','cur')}${sps.map(s=>mc(P[s],cap(spLab(s)))).join('')}${sps.length?'':ab('spouse',p.gender==='f'?'Thêm chồng':p.gender==='m'?'Thêm vợ':'Thêm vợ/chồng')}</div>`;
   if(ks.length||e)fam+=`<div class="vline"></div><div class="flab">Con${ks.length?' · '+ks.length:''}</div><div class="mcs">${ks.map(k=>mc(P[k],cap(kidLab(k)))).join('')}${ab('child','Thêm con')}</div>`;
   if(sb.length||e)fam+=`<div class="flab" style="margin-top:22px">Anh chị em${sb.length?' · '+sb.length:''}</div><div class="mcs">${sb.map(s=>mc(P[s],cap(sibLab(id,s)))).join('')}${ab('sibling','Thêm anh/chị/em')}</div>`;
-  box.innerHTML=`<div class="hero" style="--c:var(--${bk(p.branch)})">${ph.length?`<button class="avb" data-lb="0" aria-label="Xem ảnh">${av(p,'big')}</button>`:av(p,'big')}<h2>${E(p.name)}</h2><div class="badges">${p.call?`<span class="bd call">Gọi là ${E(p.call)}</span>`:''}<span class="bd"><i class="dot"></i>${E(brL(bk(p.branch)))}</span>${p.dead?'<span class="bd">Đã mất</span>':''}</div>${relH}</div>
+  box.innerHTML=`<div class="hero" style="--c:var(--${bk(p.branch)})">${ph.length?`<button class="avb" data-lb="0" aria-label="Xem ảnh">${av(p,'big')}</button>`:av(p,'big')}<h2>${E(dn(p))}</h2>${norm(dn(p))!==norm(p.name)?`<p class="fulln">${E(p.name)}</p>`:''}<div class="badges"><span class="bd"><i class="dot"></i>${E(brL(bk(p.branch)))}</span>${p.dead?'<span class="bd">Đã mất</span>':''}</div>${relH}</div>
   <div class="acts">${e?`<button class="btn pri" data-act="edit">${IC.pen}Sửa</button>`:''}<button class="btn" data-act="link">${IC.link}Chép link</button>${e?'<button class="btn dng" data-act="del">Xóa</button>':''}</div>
   ${fx.length?`<h3 class="sec">Thông tin</h3><dl class="facts">${fx.join('')}</dl>`:''}
   ${ph.length>1?`<h3 class="sec">Ảnh · ${ph.length}</h3><div class="gal">${ph.map((x,i)=>`<button data-lb="${i}" aria-label="Ảnh ${i+1}"><img src="${E(phSrc(x))}" alt="" loading="lazy"></button>`).join('')}</div>`:''}
@@ -232,7 +237,7 @@ async function delP(id){
 let pkR=null,pkX=new Set(),pkF=null;
 function pick(title,excl=[],fn=null,none=true){return new Promise(res=>{pkR=res;pkX=new Set(excl);pkF=fn;$('#pkT').textContent=title;$('#pkNone').hidden=!none;$('#pkQ').value='';renderPick();openS('pk');$('#pk').scrollTop=0})}
 function renderPick(){const nq=norm($('#pkQ').value.trim());let ps=all().filter(p=>!pkX.has(p.id)&&(!pkF||pkF(p)));if(nq)ps=ps.filter(p=>norm([p.name,p.nick,p.call].join(' ')).includes(nq));ps.sort((a,b)=>String(a.name).localeCompare(String(b.name),'vi'));
-  $('#pkL').innerHTML=ps.slice(0,300).map(p=>`<button class="who" data-pk="${E(p.id)}">${av(p)}<span class="tx"><b>${E(p.name)}</b><small>${E([brL(bk(p.branch)),l2(p)].filter(Boolean).join(' · '))}</small></span></button>`).join('')||'<div class="empty"><b>Không có ai phù hợp</b>Hãy thêm người đó trước.</div>'}
+  $('#pkL').innerHTML=ps.slice(0,300).map(p=>`<button class="who" data-pk="${E(p.id)}">${av(p)}<span class="tx"><b>${E(dn(p))}</b><small>${E([brL(bk(p.branch)),l2(p)].filter(Boolean).join(' · '))}</small></span></button>`).join('')||'<div class="empty"><b>Không có ai phù hợp</b>Hãy thêm người đó trước.</div>'}
 function pkDone(v){closeS('pk');const r=pkR;pkR=null;if(r)r(v)}
 
 /* ---------- Cài đặt ---------- */
