@@ -1,5 +1,5 @@
 // Cho phép xem gia phả khi mất mạng. Không đụng tới api.github.com (việc sửa luôn cần mạng).
-const CACHE = 'gia-pha-v5';
+const CACHE = 'gia-pha-v6';
 const CORE = ['./', 'index.html', 'css/style.css', 'js/config.js', 'js/lunar.js', 'js/app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'data/giapha.json'];
 
 self.addEventListener('install', e => {

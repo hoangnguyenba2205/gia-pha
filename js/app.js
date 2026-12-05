@@ -101,8 +101,43 @@ function renderTree(){
   if(!got||!all().length){info.textContent='';box.innerHTML=emptyMsg();return}
   const rs=roots(treeBr);
   if(!rs.length){info.textContent='';box.innerHTML=`<div class="empty"><b>Nhánh ${E(brL(treeBr))} chưa có ai</b>${ed()?'Mở hồ sơ của bạn (hoặc vợ), bấm “Thêm bố” hoặc “Thêm mẹ”. App tự xếp người mới vào đúng nhánh.':'Chủ gia phả chưa nhập nhánh này.'}</div>`;return}
-  VIS=new Set();info.textContent=countTree(rs)+' người';
-  box.innerHTML=rs.map(r=>node(r,0)).join('')}
+  info.textContent=countTree(rs)+' người';
+  if(treeMode==='chart')return renderChart(rs);
+  VIS=new Set();box.innerHTML=rs.map(r=>node(r,0)).join('')}
+
+/* ---------- Sơ đồ (phả đồ) ---------- */
+let treeMode=store.get('gp-mode','list'),CZ=0,CWD=0,CHT=0;
+const CW=96,CH=114,SG=4,HG=18,VG=56,PADL=44,PADT=20;
+function cLayout(id,VS){const p=P[id];if(!p)return null;
+  if(VS.has(id))return{id,ref:true,mem:[id],uw:CW,w:CW,kw:0,kids:[]};
+  VS.add(id);const mem=[id,...spOf(p)],uw=mem.length*CW+(mem.length-1)*SG;
+  const kids=kidsOf(id).map(k=>cLayout(k,VS)).filter(Boolean);
+  const kw=kids.reduce((a,k)=>a+k.w,0)+HG*Math.max(0,kids.length-1);
+  return{id,mem,uw,w:Math.max(uw,kw),kw,kids}}
+function cPlace(n,x,d,out){n.d=d;n.ux=x+(n.w-n.uw)/2;n.y=PADT+d*(CH+VG);out.push(n);let cx=x+(n.w-n.kw)/2;for(const k of n.kids){cPlace(k,cx,d+1,out);cx+=k.w+HG}}
+function cCard(p,x,y,ref){return`<button class="cc${p.id===ROOT?' cme':''}${ref?' ref':''}" data-open="${E(p.id)}" style="left:${x}px;top:${y}px;--c:var(--${bk(p.branch)})">${av(p)}<b>${E(dn(p))}</b><small>${E(years(p))}</small></button>`}
+function renderChart(rs){
+  const box=$('#tree'),old=$('#cwrap'),keep=old?{l:old.scrollLeft,t:old.scrollTop}:null;
+  const VS=new Set(),out=[];let x=PADL;
+  for(const r of rs){const t=cLayout(r,VS);if(!t)continue;cPlace(t,x,0,out);x+=t.w+HG*2}
+  const maxD=Math.max(0,...out.map(n=>n.d));CWD=x-HG*2+24;CHT=PADT*2+(maxD+1)*(CH+VG)-VG;
+  let cards='',d='';
+  for(const n of out){n.mem.forEach((m,i)=>{cards+=cCard(P[m],n.ux+i*(CW+SG),n.y,n.ref)});
+    if(n.kids.length){const bx=n.ux+(n.mem.length>1?CW+SG/2:CW/2),by=n.y+CH,my=by+VG/2,kx=n.kids.map(k=>k.ux+CW/2);
+      d+=`M${bx} ${by}V${my}M${Math.min(bx,...kx)} ${my}H${Math.max(bx,...kx)}`;for(const k of kx)d+=`M${k} ${my}V${my+VG/2}`}}
+  let gens='';for(let i=0;i<=maxD;i++)gens+=`<span class="gen" style="top:${PADT+i*(CH+VG)+CH/2-12}px">${i+1}</span>`;
+  box.innerHTML=`<div class="cwrap" id="cwrap"><div class="csz" id="csz"><div class="chart" id="chart" style="width:${CWD}px;height:${CHT}px"><svg width="${CWD}" height="${CHT}" style="width:${CWD}px;height:${CHT}px" aria-hidden="true"><path d="${d}"/></svg>${gens}${cards}</div></div></div><p class="hint" style="margin:6px 0 0">Kéo để xem, chụm hai ngón hoặc dùng nút − + để phóng to, thu nhỏ. Số bên trái là đời.</p>`;
+  const w=$('#cwrap');if(!CZ)CZ=Math.max(w.clientWidth<600?.8:.55,Math.min(1,(w.clientWidth-8)/CWD));applyZ();
+  if(keep){w.scrollLeft=keep.l;w.scrollTop=keep.t}else{const me=w.querySelector('.cc.cme')||w.querySelector('.cc');if(me){w.scrollLeft=Math.max(0,(parseFloat(me.style.left)+CW/2)*CZ-w.clientWidth/2)}}}
+function applyZ(){const c=$('#chart'),z=$('#csz');if(!c)return;c.style.transform=`scale(${CZ})`;z.style.width=CWD*CZ+'px';z.style.height=CHT*CZ+'px'}
+function setZ(v){const w=$('#cwrap');if(!w)return;const cx=(w.scrollLeft+w.clientWidth/2)/CZ,cy=(w.scrollTop+w.clientHeight/2)/CZ;CZ=Math.max(.3,Math.min(1.8,v));applyZ();w.scrollLeft=cx*CZ-w.clientWidth/2;w.scrollTop=cy*CZ-w.clientHeight/2}
+let pz=null;
+document.addEventListener('touchstart',e=>{if(e.touches.length===2&&e.target.closest&&e.target.closest('#cwrap')){const[a,b]=e.touches;pz={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),s:CZ}}},{passive:true});
+document.addEventListener('touchmove',e=>{if(pz&&e.touches.length===2){e.preventDefault();const[a,b]=e.touches;setZ(pz.s*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/pz.d)}},{passive:false});
+document.addEventListener('touchend',e=>{if(e.touches.length<2)pz=null});
+document.addEventListener('gesturestart',e=>{if(e.target.closest&&e.target.closest('#cwrap'))e.preventDefault()});
+document.addEventListener('wheel',e=>{if(e.ctrlKey&&e.target.closest&&e.target.closest('#cwrap')){e.preventDefault();setZ(CZ*(e.deltaY<0?1.1:0.9))}},{passive:false});
+function updMode(){document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('on',b.dataset.mode===treeMode));$('#listBtns').hidden=treeMode==='chart';$('#zoomBtns').hidden=treeMode!=='chart'}
 
 /* ---------- Danh sách ---------- */
 function renderList(){
@@ -280,7 +315,9 @@ document.addEventListener('click',e=>{
   if(d.open)return openP(d.open);
   if(d.tog){EXP.set(d.tog,t.getAttribute('aria-expanded')!=='true');return renderTree()}
   if(d.tab){if(location.hash.slice(1)!==d.tab)location.hash=d.tab;else setTab(d.tab);return}
-  if(d.br){treeBr=d.br;store.set('gp-br',treeBr);return renderTree()}
+  if(d.br){treeBr=d.br;store.set('gp-br',treeBr);CZ=0;return renderTree()}
+  if(d.mode){treeMode=d.mode;store.set('gp-mode',treeMode);updMode();return renderTree()}
+  if(d.z!==undefined){return +d.z===0?(CZ=0,renderTree()):setZ(CZ*(+d.z>0?1.25:0.8))}
   if(d.lbr){lsBr=d.lbr;return renderList()}
   if(d.lb!==undefined)return openLB(+d.lb);
   if(d.add)return quickAdd(d.add);
@@ -366,6 +403,7 @@ function logout(){store.set('gp-token','');isOwner=false;SYNC='';updChrome();ren
 
 /* ---------- Khởi động ---------- */
 async function init(){
+  updMode();
   {const h=location.hash.slice(1);setTab(h.startsWith('nguoi-')?'cay':h)}
   let d=null;
   if(tok()&&CFG.owner&&CFG.repo){try{isOwner=await verify();if(isOwner){const x=await ghLoadData();d=x.data||{};SHA=x.sha}}catch(e){isOwner=false;toast('Chưa đăng nhập GitHub được: '+errMsg(e),true)}}
