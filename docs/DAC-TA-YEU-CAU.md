@@ -24,6 +24,7 @@ Cột "Nguồn": KH = khách yêu cầu trực tiếp; ĐX = AI đề xuất, kh
 | F02 | Mỗi người có thông tin cơ bản; ảnh không bắt buộc | KH |
 | F03 | Chèn ảnh cho từng người; nhiều ảnh, chọn một ảnh chính làm đại diện, xem ảnh phóng to | KH |
 | F04 | Trình bày gọn: cây thụt lề theo đời, gập/mở từng nhà, nút Mở hết / Thu gọn; mặc định mở 3 đời đầu và đường đi tới "tôi" | KH |
+| F04a | Mỗi dòng trên cây chỉ có ảnh/chữ cái và tên hiển thị; vợ/chồng nằm cùng dòng, ví dụ "Bác Quyền - Bác Tâm". Không có dòng phụ (họ tên đầy đủ, năm sinh, "Đã mất", số con) trên cây; các thông tin đó xem trong hồ sơ | KH |
 | F05 | Tìm người theo tên, tên thường gọi, cách xưng hô, quê, nghề, ghi chú; gõ không dấu vẫn ra | ĐX |
 | F06 | Tên hiển thị khắp app (cây, danh sách, hồ sơ, ngày giỗ) là cách gọi + tên, ví dụ "O Lý", "Bác Quyền", "Chị Thuỷ"; họ tên đầy đủ ở dòng nhỏ bên dưới. Cách gọi đứng một mình (Bố, Mẹ, Ông nội, Bà nội…) thì không ghép tên. Chưa có cách gọi thì hiện tên thường gọi, không có thì họ tên đầy đủ. Bố mẹ của người làm góc nhìn tự hiện "Bố", "Mẹ" | KH |
 | F07 | Tự tính quan hệ với người làm góc nhìn, ví dụ "Với Hoàng: em trai của bố"; tự gọi tên các quan hệ chuẩn toàn quốc (ông nội, bà ngoại, bố vợ, con dâu, cháu nội…) | ĐX |
@@ -131,6 +132,7 @@ Mỗi yêu cầu mới của khách thêm một dòng lên đầu bảng, đồn
 
 | Ngày | Yêu cầu của khách | Xử lý |
 | --- | --- | --- |
+| 05/12/2026 | Bỏ hết dòng chữ nhỏ dưới tên trên cây; đưa tên vợ/chồng lên cùng dòng, ví dụ "Bác Quyền - Bác Tâm" | Thêm F04a |
 | 05/12/2026 | Không hiện họ tên đầy đủ trên cây; hiện theo cách gọi, ví dụ Nguyễn Thị Lý hiện là "O Lý" | Sửa F06: tên hiển thị = cách gọi + tên, họ tên đầy đủ ở dòng phụ |
 | 05/12/2026 | Đưa app lên web | Bật GitHub Pages: https://hoangnguyenba2205.github.io/gia-pha/ |
 | 05/12/2026 | Nhập dữ liệu bên nội: bố mẹ, 7 anh chị em của bố, gia đình bác Quyền, o Lý, em gái Mai; vợ tên đầy đủ Nguyễn Châu Anh | Nhập 22 người vào data/giapha.json; thêm Ông nội, Bà nội chờ bổ sung tên |

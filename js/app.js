@@ -89,11 +89,12 @@ function roots(br){
 function countTree(rs){const s=new Set(),st=[...rs];while(st.length){const x=st.pop();if(!P[x]||s.has(x))continue;s.add(x);spOf(P[x]).forEach(y=>s.add(y));st.push(...kidsOf(x))}return s.size}
 let VIS=new Set();
 const isOpen=(id,d)=>EXP.has(id)?EXP.get(id):(d<2||MEPATH.has(id));
+function trow(p,cls=''){const sp=spOf(p);return`<div class="tw ${cls}"><button class="who" data-open="${E(p.id)}">${av(p)}<span class="tx"><b>${E(dn(p))}</b></span></button>${sp.map(x=>`<span class="sep">-</span><button class="nb" data-open="${E(x)}">${E(dn(P[x]))}</button>`).join('')}</div>`}
 function node(id,d){
   const p=P[id];if(!p)return'';
-  if(VIS.has(id))return`<div class="node"><div class="row"><span class="tog"></span><div class="rc">${who(p,'ref')}<span class="cnt">Đã hiện ở phía trên</span></div></div></div>`;
-  VIS.add(id);const ks=kidsOf(id),op=isOpen(id,d),sp=spOf(p);
-  return`<div class="node${id===ROOT?' isme':''}"><div class="row">${ks.length?`<button class="tog" data-tog="${E(id)}" aria-expanded="${op}" aria-label="${op?'Thu gọn':'Mở'} các con">${IC.chev}</button>`:'<span class="tog"></span>'}<div class="rc">${who(p)}${sp.length?`<div class="sps">${sp.map(s=>`<button class="sp" data-open="${E(s)}">${cap(spLab(s))}: <u>${E(dn(P[s]))}</u></button>`).join('')}</div>`:''}${ks.length&&!op?`<span class="cnt">${ks.length} con</span>`:''}</div></div>${ks.length&&op?`<div class="kids">${ks.map(k=>node(k,d+1)).join('')}</div>`:''}</div>`}
+  if(VIS.has(id))return`<div class="node"><div class="row"><span class="tog"></span><div class="rc">${trow(p,'ref')}</div></div></div>`;
+  VIS.add(id);const ks=kidsOf(id),op=isOpen(id,d);
+  return`<div class="node${id===ROOT?' isme':''}"><div class="row">${ks.length?`<button class="tog" data-tog="${E(id)}" aria-expanded="${op}" aria-label="${op?'Thu gọn':'Mở'} các con">${IC.chev}</button>`:'<span class="tog"></span>'}<div class="rc">${trow(p)}</div></div>${ks.length&&op?`<div class="kids">${ks.map(k=>node(k,d+1)).join('')}</div>`:''}</div>`}
 function renderTree(){
   $('#brChips').innerHTML=chips(treeBr,[...BK,'all'],'br');
   const box=$('#tree'),info=$('#treeInfo');

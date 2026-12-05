@@ -53,6 +53,11 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .sp u{text-decoration:none;color:var(--ink);font-weight:500;border-bottom:1px dotted var(--mute)}
 .cnt{display:inline-block;margin:0 0 6px 62px;font-size:12px;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
 .ref{opacity:.6}
+.tw{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px}
+.tw .who{width:auto;flex:none;padding-right:2px}
+.isme>.row .tw .who{background:none}.isme>.row .tw{background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:12px}
+.sep{color:var(--mute)}
+.nb{border:0;background:none;padding:6px 2px;min-height:44px;font-size:16px;font-weight:600;color:var(--ink);text-align:left}
 .search{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:0 12px;min-height:48px;margin:8px 0 0;background:var(--card);color:var(--mute)}
 .search input{border:0;background:none;flex:1;font-size:16px;outline:0;min-height:44px;color:var(--ink)}
 .plist .who{border-bottom:1px solid var(--line);border-radius:0}
