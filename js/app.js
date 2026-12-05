@@ -65,10 +65,10 @@ function derive(){
 
 /* ---------- Hiển thị chung ---------- */
 function av(p,c=''){const ph=(Array.isArray(p.photos)?p.photos:[])[0];return`<span class="av ${c}${p.dead?' dead':''}" style="--c:var(--${bk(p.branch)})">${E(initial(p))}${ph?`<img src="${E(phSrc(ph))}" alt="" loading="lazy">`:''}</span>`}
-const SOLO=new Set(['bố','mẹ','mệ','ba','má','u','bầm','ông nội','bà nội','ông ngoại','bà ngoại','cụ','vợ','chồng']);
+const SOLO=new Set(['ông nội','bà nội','ông ngoại','bà ngoại','cụ','vợ','chồng']);
 function dn(p){if(!p)return'';const c=String(p.call||'').trim(),t=String(p.nick||tenOf(p.name)).trim();
   if(c){if(SOLO.has(c.toLowerCase())||norm(c)===norm(p.name)||norm(c).endsWith(norm(t)))return c;return c+' '+t}
-  const r=REL[p.id];if(r&&r.length===1&&(r[0]==='bố'||r[0]==='mẹ'))return cap(r[0]);
+  const r=REL[p.id];if(r&&r.length===1&&(r[0]==='bố'||r[0]==='mẹ'))return cap(r[0])+' '+t;
   return String(p.nick||p.name||'(chưa có tên)')}
 function l2(p){const a=[];const d=dn(p);if(p.name&&norm(d)!==norm(p.name))a.push(p.name);else{const r=relShort(p.id);if(r)a.push(r)}const y=years(p);if(y)a.push(y);return a.join(' · ')}
 const meTag=p=>p.id===ROOT?` <i class="me">${isOwner&&ROOT===S.meId?'Tôi':'Góc nhìn'}</i>`:'';
