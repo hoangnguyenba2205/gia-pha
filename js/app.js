@@ -178,7 +178,7 @@ function parentBr(b,rel){const me=P[S.meId];if(b.id===S.meId)return rel==='fathe
 function quickAdd(rel){
   const b=P[cur()];if(!b)return;const d={branch:bk(b.branch)};
   if(rel==='father'||rel==='mother'){d.gender=rel==='father'?'m':'f';d.branch=parentBr(b,rel);const o=P[rel==='father'?b.mother:b.father];if(o)d.spouses=[o.id]}
-  if(rel==='spouse'){d.gender=b.gender==='m'?'f':b.gender==='f'?'m':'';d.spouses=[b.id]}
+  if(rel==='spouse'){d.gender=b.gender==='m'?'f':b.gender==='f'?'m':'';d.spouses=[b.id];if(String(b.call).trim().toLowerCase()==='o')d.call='Dượng'}
   if(rel==='child'){const sp=spOf(b)[0];if(b.gender==='f'){d.mother=b.id;if(sp)d.father=sp}else{d.father=b.id;if(sp)d.mother=sp}}
   if(rel==='sibling'){if(!P[b.father]&&!P[b.mother]){toast('Hãy thêm bố hoặc mẹ trước, rồi mới nối được anh chị em.');return}d.father=b.father||'';d.mother=b.mother||''}
   openForm('',{base:b.id,rel},d)}

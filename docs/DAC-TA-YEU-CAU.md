@@ -117,6 +117,7 @@ Quy tắc:
 - Đổi âm/dương lịch theo thuật toán Hồ Ngọc Đức, múi giờ +7.
 - Không tự sinh từ xưng hô theo vùng (bác/chú/cô/dì khác nhau giữa các miền, Nghệ An có "O"). Chỉ hiện chuỗi quan hệ thực tế, kèm ô "Mình gọi là" để người dùng tự điền.
 - Hoàng và Châu Anh thuộc nhánh "Gia đình mình".
+- Cách gọi trong nhà (khách xác nhận): chị em gái của bố gọi là "O"; chồng của O gọi là "Dượng". Khi thêm chồng cho người có cách gọi "O", app tự điền sẵn "Dượng".
 - Không dùng thẻ form submit (một số khung nhúng chặn); nút Lưu xử lý bằng sự kiện click.
 
 ## 8. Việc còn mở
@@ -132,6 +133,7 @@ Mỗi yêu cầu mới của khách thêm một dòng lên đầu bảng, đồn
 
 | Ngày | Yêu cầu của khách | Xử lý |
 | --- | --- | --- |
+| 05/12/2026 | Chồng của O thì gọi là Dượng | Đặt Dượng Thắng; app tự gợi ý "Dượng" khi thêm chồng cho O |
 | 05/12/2026 | Bỏ hết dòng chữ nhỏ dưới tên trên cây; đưa tên vợ/chồng lên cùng dòng, ví dụ "Bác Quyền - Bác Tâm" | Thêm F04a |
 | 05/12/2026 | Không hiện họ tên đầy đủ trên cây; hiện theo cách gọi, ví dụ Nguyễn Thị Lý hiện là "O Lý" | Sửa F06: tên hiển thị = cách gọi + tên, họ tên đầy đủ ở dòng phụ |
 | 05/12/2026 | Đưa app lên web | Bật GitHub Pages: https://hoangnguyenba2205.github.io/gia-pha/ |
