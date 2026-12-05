@@ -1,7 +1,7 @@
 {
  "app": "gia-pha",
  "version": 1,
- "updated": "2026-12-05T11:18:19.295Z",
+ "updated": "2026-12-05T11:18:29.043Z",
  "settings": {
   "title": "Gia phả bốn họ",
   "meId": "p-hoang",
@@ -569,7 +569,7 @@
    "gender": "m",
    "branch": "nc",
    "birth": "",
-   "order": 0,
+   "order": 1,
    "dead": false,
    "deathDate": "",
    "gio": "",
@@ -582,7 +582,7 @@
    "spouses": [],
    "photos": [],
    "created": 1796469452138,
-   "updated": 1796469475509
+   "updated": 1796469508341
   },
   {
    "id": "pmxabk0kh7woh",
