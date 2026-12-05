@@ -1,7 +1,7 @@
 {
  "app": "gia-pha",
  "version": 1,
- "updated": "2026-12-05T11:35:11.428Z",
+ "updated": "2026-12-05T11:35:24.360Z",
  "settings": {
   "title": "Gia phả bốn họ",
   "meId": "p-hoang",
@@ -821,6 +821,29 @@
    "photos": [],
    "created": 1796470510725,
    "updated": 1796470510725
+  },
+  {
+   "id": "pmxac5zihiyj2",
+   "name": "Bà ngoại",
+   "nick": "",
+   "call": "Bà ngoại",
+   "gender": "f",
+   "branch": "ngc",
+   "birth": "",
+   "order": 0,
+   "dead": false,
+   "deathDate": "",
+   "gio": "",
+   "place": "",
+   "phone": "",
+   "job": "",
+   "note": "",
+   "father": "",
+   "mother": "",
+   "spouses": [],
+   "photos": [],
+   "created": 1796470523657,
+   "updated": 1796470523657
   }
  ]
 }
