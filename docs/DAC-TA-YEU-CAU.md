@@ -110,6 +110,7 @@ Quy tắc:
 - Người chưa có ảnh hiện chữ cái đầu của tên; người đã mất hiện ảnh xám và năm sinh–mất.
 - Phong cách như cuốn sổ gia phả: nền trắng, đỏ sơn mài làm màu chính, vàng đồng điểm xuyết; có giao diện tối.
 - Văn phong ngắn gọn, tự nhiên, không emoji.
+- Không hiện con trỏ nhập chữ hay bôi đen chữ trên nút, thẻ, cây, sơ đồ (những chỗ chỉ để bấm, không sửa trực tiếp).
 
 ## 7. Ràng buộc và quyết định đã chốt
 
@@ -134,6 +135,7 @@ Mỗi yêu cầu mới của khách thêm một dòng lên đầu bảng, đồn
 
 | Ngày | Yêu cầu của khách | Xử lý |
 | --- | --- | --- |
+| 05/12/2026 | Bỏ con trỏ chữ hiện trên thẻ, vì ở đó không sửa được | Tắt con trỏ và bôi đen chữ trên nút, thẻ, cây, sơ đồ |
 | 05/12/2026 | Bố hiện là "Bố Sự", mẹ là "Mẹ Nga" | Sửa F06: bố mẹ cũng ghép tên |
 | 05/12/2026 | Tên trên thẻ sơ đồ hiển thị trên 1 hàng | Thẻ rộng 124 px, tên không xuống dòng |
 | 05/12/2026 | Thêm kiểu hiển thị dạng phả đồ như ảnh mẫu (thẻ có ảnh, nối các đời từ trên xuống) | Thêm F04b: kiểu xem Sơ đồ |

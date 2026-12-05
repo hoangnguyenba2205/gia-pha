@@ -174,3 +174,5 @@ h3.sec{font-size:18px;line-height:1.3;margin:24px 0 6px}
 .cc.ref{opacity:.55;border-style:dashed}
 .gen{position:absolute;left:10px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--red);color:var(--red);font-size:12px;font-weight:700;display:grid;place-items:center;background:var(--bg)}
 .tbar #listBtns,.tbar #zoomBtns{flex:none}
+button,.chart,.cwrap,.tw,.tabs,.chips{-webkit-user-select:none;user-select:none;caret-color:transparent;cursor:pointer}
+.cwrap{cursor:grab}
