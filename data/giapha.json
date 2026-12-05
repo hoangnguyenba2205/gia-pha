@@ -1,7 +1,7 @@
 {
  "app": "gia-pha",
  "version": 1,
- "updated": "2026-12-05T11:17:32.840Z",
+ "updated": "2026-12-05T11:17:56.210Z",
  "settings": {
   "title": "Gia phả bốn họ",
   "meId": "p-hoang",
@@ -565,7 +565,7 @@
    "id": "pmxabj0q2hbtp",
    "name": "Nguyễn Viết Nam",
    "nick": "",
-   "call": "",
+   "call": "Em",
    "gender": "m",
    "branch": "nc",
    "birth": "",
@@ -582,7 +582,7 @@
    "spouses": [],
    "photos": [],
    "created": 1796469452138,
-   "updated": 1796469452138
+   "updated": 1796469475509
   }
  ]
 }
