@@ -1,7 +1,7 @@
 {
  "app": "gia-pha",
  "version": 1,
- "updated": "2026-12-05T11:18:39.068Z",
+ "updated": "2026-12-05T11:19:04.908Z",
  "settings": {
   "title": "Gia phả bốn họ",
   "meId": "p-hoang",
@@ -606,6 +606,29 @@
    "photos": [],
    "created": 1796469498593,
    "updated": 1796469518366
+  },
+  {
+   "id": "pmxabkzrjo35x",
+   "name": "Nguyễn Viết Huy",
+   "nick": "",
+   "call": "Em",
+   "gender": "m",
+   "branch": "nc",
+   "birth": "",
+   "order": 3,
+   "dead": false,
+   "deathDate": "",
+   "gio": "",
+   "place": "",
+   "phone": "",
+   "job": "",
+   "note": "",
+   "father": "pmxabind7091m",
+   "mother": "p-tinh",
+   "spouses": [],
+   "photos": [],
+   "created": 1796469544207,
+   "updated": 1796469544207
   }
  ]
 }
