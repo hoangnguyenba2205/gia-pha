@@ -94,6 +94,7 @@ function node(id,d){
   const p=P[id];if(!p)return'';
   if(VIS.has(id))return`<div class="node"><div class="row"><span class="tog"></span><div class="rc">${trow(p,'ref')}</div></div></div>`;
   VIS.add(id);const ks=kidsOf(id),op=isOpen(id,d);
+  if(HID.has(d))return ks.map(k=>node(k,d+1)).join('');
   return`<div class="node${id===ROOT?' isme':''}"><div class="row">${ks.length?`<button class="tog" data-tog="${E(id)}" aria-expanded="${op}" aria-label="${op?'Thu gọn':'Mở'} các con">${IC.chev}</button>`:'<span class="tog"></span>'}<div class="rc">${trow(p)}</div></div>${ks.length&&op?`<div class="kids">${ks.map(k=>node(k,d+1)).join('')}</div>`:''}</div>`}
 function renderTree(){
   $('#brChips').innerHTML=chips(treeBr,[...BK,'all'],'br');
@@ -102,30 +103,37 @@ function renderTree(){
   const rs=roots(treeBr);
   if(!rs.length){info.textContent='';box.innerHTML=`<div class="empty"><b>Nhánh ${E(brL(treeBr))} chưa có ai</b>${ed()?'Mở hồ sơ của bạn (hoặc vợ), bấm “Thêm bố” hoặc “Thêm mẹ”. App tự xếp người mới vào đúng nhánh.':'Chủ gia phả chưa nhập nhánh này.'}</div>`;return}
   info.textContent=countTree(rs)+' người';
+  const mx=maxDepth(rs);$('#genBar').innerHTML='<span>Hiện đời:</span>'+Array.from({length:mx+1},(_,i)=>`<button class="gb${HID.has(i)?'':' on'}" data-gen="${i}" aria-pressed="${!HID.has(i)}">${i+1}</button>`).join('');
   if(treeMode==='chart')return renderChart(rs);
   VIS=new Set();box.innerHTML=rs.map(r=>node(r,0)).join('')}
 
+/* ---------- Ẩn/hiện từng đời ---------- */
+let HID=new Set((store.get('gp-hid',[])||[]).filter(n=>Number.isInteger(n)));
+function maxDepth(rs){let m=0;const seen=new Set(),st=rs.map(r=>[r,0]);while(st.length){const[x,d]=st.pop();if(!P[x]||seen.has(x))continue;seen.add(x);m=Math.max(m,d);for(const k of kidsOf(x))st.push([k,d+1])}return m}
+function togGen(i){const mx=maxDepth(roots(treeBr));if(!HID.has(i)){let vis=0;for(let k=0;k<=mx;k++)if(!HID.has(k))vis++;if(vis<=1)return toast('Phải để hiện ít nhất một đời')}HID.has(i)?HID.delete(i):HID.add(i);store.set('gp-hid',[...HID]);renderTree()}
 /* ---------- Sơ đồ (phả đồ) ---------- */
 let treeMode=store.get('gp-mode','list'),CZ=0,CWD=0,CHT=0;
 const CW=124,CH=114,SG=4,HG=18,VG=56,PADL=44,PADT=20;
-function cLayout(id,VS){const p=P[id];if(!p)return null;
-  if(VS.has(id))return{id,ref:true,mem:[id],uw:CW,w:CW,kw:0,kids:[]};
-  VS.add(id);const mem=[id,...spOf(p)],uw=mem.length*CW+(mem.length-1)*SG;
-  const kids=kidsOf(id).map(k=>cLayout(k,VS)).filter(Boolean);
-  const kw=kids.reduce((a,k)=>a+k.w,0)+HG*Math.max(0,kids.length-1);
-  return{id,mem,uw,w:Math.max(uw,kw),kw,kids}}
-function cPlace(n,x,d,out){n.d=d;n.ux=x+(n.w-n.uw)/2;n.y=PADT+d*(CH+VG);out.push(n);let cx=x+(n.w-n.kw)/2;for(const k of n.kids){cPlace(k,cx,d+1,out);cx+=k.w+HG}}
+function cBuild(id,VS,d){const p=P[id];if(!p)return null;
+  if(VS.has(id))return{id,d,ref:true,mem:[id],kids:[]};
+  VS.add(id);return{id,d,mem:[id,...spOf(p)],kids:kidsOf(id).map(k=>cBuild(k,VS,d+1)).filter(Boolean)}}
+function cFlat(n){const ks=n.kids.flatMap(cFlat);if(HID.has(n.d))return ks;n.kids=ks;return[n]}
+function cMeasure(n){n.uw=n.mem.length*CW+(n.mem.length-1)*SG;n.kids.forEach(cMeasure);n.kw=n.kids.reduce((a,k)=>a+k.w,0)+HG*Math.max(0,n.kids.length-1);n.w=Math.max(n.uw,n.kw)}
+let ROWS=[];
+function cPlace(n,x,out){n.ux=x+(n.w-n.uw)/2;n.y=PADT+ROWS.indexOf(n.d)*(CH+VG);out.push(n);let cx=x+(n.w-n.kw)/2;for(const k of n.kids){cPlace(k,cx,out);cx+=k.w+HG}}
 function cCard(p,x,y,ref){return`<button class="cc${p.id===ROOT?' cme':''}${ref?' ref':''}" data-open="${E(p.id)}" style="left:${x}px;top:${y}px;--c:var(--${bk(p.branch)})">${av(p)}<b>${E(dn(p))}</b><small>${E(years(p))}</small></button>`}
 function renderChart(rs){
   const box=$('#tree'),old=$('#cwrap'),keep=old?{l:old.scrollLeft,t:old.scrollTop}:null;
   const VS=new Set(),out=[];let x=PADL;
-  for(const r of rs){const t=cLayout(r,VS);if(!t)continue;cPlace(t,x,0,out);x+=t.w+HG*2}
-  const maxD=Math.max(0,...out.map(n=>n.d));CWD=x-HG*2+24;CHT=PADT*2+(maxD+1)*(CH+VG)-VG;
+  const tops=rs.map(r=>cBuild(r,VS,0)).filter(Boolean).flatMap(cFlat);tops.forEach(cMeasure);
+  const lv=new Set();(function walk(ns){for(const n of ns){lv.add(n.d);walk(n.kids)}})(tops);ROWS=[...lv].sort((a,b)=>a-b);
+  for(const t of tops){cPlace(t,x,out);x+=t.w+HG*2}
+  CWD=Math.max(x-HG*2+24,200);CHT=PADT*2+Math.max(1,ROWS.length)*(CH+VG)-VG;
   let cards='',d='';
   for(const n of out){n.mem.forEach((m,i)=>{cards+=cCard(P[m],n.ux+i*(CW+SG),n.y,n.ref)});
     if(n.kids.length){const bx=n.ux+(n.mem.length>1?CW+SG/2:CW/2),by=n.y+CH,my=by+VG/2,kx=n.kids.map(k=>k.ux+CW/2);
       d+=`M${bx} ${by}V${my}M${Math.min(bx,...kx)} ${my}H${Math.max(bx,...kx)}`;for(const k of kx)d+=`M${k} ${my}V${my+VG/2}`}}
-  let gens='';for(let i=0;i<=maxD;i++)gens+=`<span class="gen" style="top:${PADT+i*(CH+VG)+CH/2-12}px">${i+1}</span>`;
+  let gens='';ROWS.forEach((d,i)=>{gens+=`<span class="gen" style="top:${PADT+i*(CH+VG)+CH/2-12}px">${d+1}</span>`});
   box.innerHTML=`<div class="cwrap" id="cwrap"><div class="csz" id="csz"><div class="chart" id="chart" style="width:${CWD}px;height:${CHT}px"><svg width="${CWD}" height="${CHT}" style="width:${CWD}px;height:${CHT}px" aria-hidden="true"><path d="${d}"/></svg>${gens}${cards}</div></div></div><p class="hint" style="margin:6px 0 0">Kéo để xem, chụm hai ngón hoặc dùng nút − + để phóng to, thu nhỏ. Số bên trái là đời.</p>`;
   const w=$('#cwrap');if(!CZ)CZ=Math.max(w.clientWidth<600?.8:.55,Math.min(1,(w.clientWidth-8)/CWD));applyZ();
   if(keep){w.scrollLeft=keep.l;w.scrollTop=keep.t}else{const me=w.querySelector('.cc.cme')||w.querySelector('.cc');if(me){w.scrollLeft=Math.max(0,(parseFloat(me.style.left)+CW/2)*CZ-w.clientWidth/2)}}}
@@ -316,6 +324,7 @@ document.addEventListener('click',e=>{
   if(d.tog){EXP.set(d.tog,t.getAttribute('aria-expanded')!=='true');return renderTree()}
   if(d.tab){if(location.hash.slice(1)!==d.tab)location.hash=d.tab;else setTab(d.tab);return}
   if(d.br){treeBr=d.br;store.set('gp-br',treeBr);CZ=0;return renderTree()}
+  if(d.gen!==undefined)return togGen(+d.gen);
   if(d.mode){treeMode=d.mode;store.set('gp-mode',treeMode);updMode();return renderTree()}
   if(d.z!==undefined){return +d.z===0?(CZ=0,renderTree()):setZ(CZ*(+d.z>0?1.25:0.8))}
   if(d.lbr){lsBr=d.lbr;return renderList()}

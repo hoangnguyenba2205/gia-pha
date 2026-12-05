@@ -26,6 +26,7 @@ Cột "Nguồn": KH = khách yêu cầu trực tiếp; ĐX = AI đề xuất, kh
 | F04 | Trình bày gọn: cây thụt lề theo đời, gập/mở từng nhà, nút Mở hết / Thu gọn; mặc định mở 3 đời đầu và đường đi tới "tôi" | KH |
 | F04a | Mỗi dòng trên cây chỉ có ảnh/chữ cái và tên hiển thị; vợ/chồng nằm cùng dòng, ví dụ "Bác Quyền - Bác Tâm". Không có dòng phụ (họ tên đầy đủ, năm sinh, "Đã mất", số con) trên cây; các thông tin đó xem trong hồ sơ | KH |
 | F04b | Kiểu xem "Sơ đồ" (phả đồ) bên cạnh kiểu "Danh sách", chuyển bằng nút trong tab Cây, nhớ lựa chọn trên máy. Sơ đồ vẽ từ trên xuống: mỗi người một thẻ (ảnh, tên hiển thị trên một hàng, năm sinh–mất), vợ chồng đứng cạnh nhau, đường nối từ giữa cặp vợ chồng xuống các con, cột trái đánh số đời. Kéo để xem; chụm hai ngón, Ctrl+lăn chuột hoặc nút − / Vừa / + để phóng to thu nhỏ; bấm thẻ mở hồ sơ. Theo mẫu phả đồ khách gửi (dạng "Phả đồ họ Trần") | KH |
+| F04c | Hàng nút "Hiện đời: 1 2 3…" ở tab Cây, dùng chung cho Sơ đồ và Danh sách: bấm để ẩn/hiện từng đời (đánh số từ người gốc của nhánh). Ẩn một đời thì các đời dưới nối thẳng lên đời gần nhất còn hiện; số đời trên sơ đồ giữ đúng số thật; luôn còn ít nhất một đời hiện; nhớ lựa chọn trên máy | KH |
 | F05 | Tìm người theo tên, tên thường gọi, cách xưng hô, quê, nghề, ghi chú; gõ không dấu vẫn ra | ĐX |
 | F06 | Tên hiển thị khắp app (cây, danh sách, hồ sơ, ngày giỗ) là cách gọi + tên, ví dụ "O Lý", "Bác Quyền", "Chị Thuỷ"; họ tên đầy đủ ở dòng nhỏ bên dưới. Bố mẹ cũng ghép tên: "Bố Sự", "Mẹ Nga" (bố mẹ của người làm góc nhìn tự hiện như vậy kể cả khi chưa điền cách gọi). Chỉ các cách gọi Ông nội, Bà nội, Ông ngoại, Bà ngoại, Cụ, Vợ, Chồng là đứng một mình. Chưa có cách gọi thì hiện tên thường gọi, không có thì họ tên đầy đủ | KH |
 | F07 | Tự tính quan hệ với người làm góc nhìn, ví dụ "Với Hoàng: em trai của bố"; tự gọi tên các quan hệ chuẩn toàn quốc (ông nội, bà ngoại, bố vợ, con dâu, cháu nội…) | ĐX |
@@ -135,6 +136,7 @@ Mỗi yêu cầu mới của khách thêm một dòng lên đầu bảng, đồn
 
 | Ngày | Yêu cầu của khách | Xử lý |
 | --- | --- | --- |
+| 05/12/2026 | Nút để ẩn/hiện từng hàng đời 1, 2, 3 khi cần, ở cả sơ đồ và danh sách | Thêm F04c |
 | 05/12/2026 | Bỏ con trỏ chữ hiện trên thẻ, vì ở đó không sửa được | Tắt con trỏ và bôi đen chữ trên nút, thẻ, cây, sơ đồ |
 | 05/12/2026 | Bố hiện là "Bố Sự", mẹ là "Mẹ Nga" | Sửa F06: bố mẹ cũng ghép tên |
 | 05/12/2026 | Tên trên thẻ sơ đồ hiển thị trên 1 hàng | Thẻ rộng 124 px, tên không xuống dòng |
