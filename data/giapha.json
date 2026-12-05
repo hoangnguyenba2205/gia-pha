@@ -1,7 +1,7 @@
 {
  "app": "gia-pha",
  "version": 1,
- "updated": "2026-12-05T11:20:24.617Z",
+ "updated": "2026-12-05T11:20:35.058Z",
  "settings": {
   "title": "Gia phả bốn họ",
   "meId": "p-hoang",
@@ -660,7 +660,7 @@
   {
    "id": "pmxabmp9nzl3y",
    "name": "Vương",
-   "nick": "",
+   "nick": "Hổ",
    "call": "Em",
    "gender": "m",
    "branch": "nc",
@@ -678,7 +678,7 @@
    "spouses": [],
    "photos": [],
    "created": 1796469623915,
-   "updated": 1796469623915
+   "updated": 1796469634356
   }
  ]
 }
