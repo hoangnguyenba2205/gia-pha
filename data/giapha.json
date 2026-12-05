@@ -1,7 +1,7 @@
 {
  "app": "gia-pha",
  "version": 1,
- "updated": "2026-12-05T11:37:57.362Z",
+ "updated": "2026-12-05T11:38:45.709Z",
  "settings": {
   "title": "Gia phả bốn họ",
   "meId": "p-hoang",
@@ -262,14 +262,14 @@
    "phone": "",
    "job": "",
    "note": "",
-   "father": "",
+   "father": "pmxac5pj9cum1",
    "mother": "",
    "spouses": [
     "p-su"
    ],
    "photos": [],
    "created": 1796460000000,
-   "updated": 1796460000000
+   "updated": 1796470725004
   },
   {
    "id": "p-nghia",
