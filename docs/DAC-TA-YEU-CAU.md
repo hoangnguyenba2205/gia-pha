@@ -25,7 +25,7 @@ Cột "Nguồn": KH = khách yêu cầu trực tiếp; ĐX = AI đề xuất, kh
 | F03 | Chèn ảnh cho từng người; nhiều ảnh, chọn một ảnh chính làm đại diện, xem ảnh phóng to | KH |
 | F04 | Trình bày gọn: cây thụt lề theo đời, gập/mở từng nhà, nút Mở hết / Thu gọn; mặc định mở 3 đời đầu và đường đi tới "tôi" | KH |
 | F04a | Mỗi dòng trên cây chỉ có ảnh/chữ cái và tên hiển thị; vợ/chồng nằm cùng dòng, ví dụ "Bác Quyền - Bác Tâm". Không có dòng phụ (họ tên đầy đủ, năm sinh, "Đã mất", số con) trên cây; các thông tin đó xem trong hồ sơ | KH |
-| F04b | Kiểu xem "Sơ đồ" (phả đồ) bên cạnh kiểu "Danh sách", chuyển bằng nút trong tab Cây, nhớ lựa chọn trên máy. Sơ đồ vẽ từ trên xuống: mỗi người một thẻ (ảnh, tên hiển thị, năm sinh–mất), vợ chồng đứng cạnh nhau, đường nối từ giữa cặp vợ chồng xuống các con, cột trái đánh số đời. Kéo để xem; chụm hai ngón, Ctrl+lăn chuột hoặc nút − / Vừa / + để phóng to thu nhỏ; bấm thẻ mở hồ sơ. Theo mẫu phả đồ khách gửi (dạng "Phả đồ họ Trần") | KH |
+| F04b | Kiểu xem "Sơ đồ" (phả đồ) bên cạnh kiểu "Danh sách", chuyển bằng nút trong tab Cây, nhớ lựa chọn trên máy. Sơ đồ vẽ từ trên xuống: mỗi người một thẻ (ảnh, tên hiển thị trên một hàng, năm sinh–mất), vợ chồng đứng cạnh nhau, đường nối từ giữa cặp vợ chồng xuống các con, cột trái đánh số đời. Kéo để xem; chụm hai ngón, Ctrl+lăn chuột hoặc nút − / Vừa / + để phóng to thu nhỏ; bấm thẻ mở hồ sơ. Theo mẫu phả đồ khách gửi (dạng "Phả đồ họ Trần") | KH |
 | F05 | Tìm người theo tên, tên thường gọi, cách xưng hô, quê, nghề, ghi chú; gõ không dấu vẫn ra | ĐX |
 | F06 | Tên hiển thị khắp app (cây, danh sách, hồ sơ, ngày giỗ) là cách gọi + tên, ví dụ "O Lý", "Bác Quyền", "Chị Thuỷ"; họ tên đầy đủ ở dòng nhỏ bên dưới. Cách gọi đứng một mình (Bố, Mẹ, Ông nội, Bà nội…) thì không ghép tên. Chưa có cách gọi thì hiện tên thường gọi, không có thì họ tên đầy đủ. Bố mẹ của người làm góc nhìn tự hiện "Bố", "Mẹ" | KH |
 | F07 | Tự tính quan hệ với người làm góc nhìn, ví dụ "Với Hoàng: em trai của bố"; tự gọi tên các quan hệ chuẩn toàn quốc (ông nội, bà ngoại, bố vợ, con dâu, cháu nội…) | ĐX |
@@ -134,6 +134,7 @@ Mỗi yêu cầu mới của khách thêm một dòng lên đầu bảng, đồn
 
 | Ngày | Yêu cầu của khách | Xử lý |
 | --- | --- | --- |
+| 05/12/2026 | Tên trên thẻ sơ đồ hiển thị trên 1 hàng | Thẻ rộng 124 px, tên không xuống dòng |
 | 05/12/2026 | Thêm kiểu hiển thị dạng phả đồ như ảnh mẫu (thẻ có ảnh, nối các đời từ trên xuống) | Thêm F04b: kiểu xem Sơ đồ |
 | 05/12/2026 | Chồng của O thì gọi là Dượng | Đặt Dượng Thắng; app tự gợi ý "Dượng" khi thêm chồng cho O |
 | 05/12/2026 | Bỏ hết dòng chữ nhỏ dưới tên trên cây; đưa tên vợ/chồng lên cùng dòng, ví dụ "Bác Quyền - Bác Tâm" | Thêm F04a |

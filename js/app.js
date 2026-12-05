@@ -107,7 +107,7 @@ function renderTree(){
 
 /* ---------- Sơ đồ (phả đồ) ---------- */
 let treeMode=store.get('gp-mode','list'),CZ=0,CWD=0,CHT=0;
-const CW=96,CH=114,SG=4,HG=18,VG=56,PADL=44,PADT=20;
+const CW=124,CH=114,SG=4,HG=18,VG=56,PADL=44,PADT=20;
 function cLayout(id,VS){const p=P[id];if(!p)return null;
   if(VS.has(id))return{id,ref:true,mem:[id],uw:CW,w:CW,kw:0,kids:[]};
   VS.add(id);const mem=[id,...spOf(p)],uw=mem.length*CW+(mem.length-1)*SG;
