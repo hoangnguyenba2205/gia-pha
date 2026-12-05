@@ -81,7 +81,7 @@ App mở từ màn hình chính có bộ nhớ riêng, tách khỏi Safari, nên
 
 Sau lần mở đầu tiên có mạng, app lưu sẵn code, dữ liệu và những ảnh đã xem. Khi mất mạng vẫn xem được bản đã lưu gần nhất. Thêm hay sửa thì luôn cần mạng.
 
-Mỗi lần sửa code, tăng số phiên bản ở dòng `const CACHE = 'gia-pha-v1'` trong `sw.js` (v1 → v2…) để máy người xem lấy bản mới.
+Mỗi lần sửa code, tăng số phiên bản ở hai chỗ để máy người xem lấy bản mới: dòng `const CACHE = 'gia-pha-vN'` trong `sw.js`, và đuôi `?v=N` của các file css/js trong `index.html`.
 
 ## Quyền riêng tư
 

@@ -1,5 +1,5 @@
 // Cho phép xem gia phả khi mất mạng. Không đụng tới api.github.com (việc sửa luôn cần mạng).
-const CACHE = 'gia-pha-v2';
+const CACHE = 'gia-pha-v3';
 const CORE = ['./', 'index.html', 'css/style.css', 'js/config.js', 'js/lunar.js', 'js/app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'data/giapha.json'];
 
 self.addEventListener('install', e => {
@@ -18,7 +18,8 @@ self.addEventListener('fetch', e => {
     return;
   }
   // Dữ liệu và code: ưu tiên bản mới trên mạng, mất mạng thì dùng bản đã lưu.
-  e.respondWith(fetch(req).then(res => {
+  // no-cache: luôn hỏi lại GitHub Pages (Pages đặt max-age=600 nên trình duyệt hay giữ bản cũ 10 phút).
+  e.respondWith(fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' })).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)); }
     return res;
   }).catch(() => caches.match(key).then(hit => hit || caches.match(url.origin + url.pathname.replace(/[^/]*$/, '') + 'index.html'))));
